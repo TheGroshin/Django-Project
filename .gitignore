@@ -1,0 +1,42 @@
+# --- Secrets & Environment Variables ---
+# Crucial for hiding PostgreSQL credentials & Django SECRET_KEY
+.env
+.env.*
+!.env.example
+local_settings.py
+
+# --- Virtual Environments ---
+venv/
+.venv/
+env/
+ENV/
+
+# --- Python Cache & Compiled Files ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Django & Database Artifacts ---
+# Leftover SQLite files (if initialized before switching to Postgres)
+*.sqlite3
+*.sqlite3-journal
+
+# Collected static files & user-uploaded media
+staticfiles/
+media/
+
+# Logs
+*.log
+
+# --- Testing & Coverage ---
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# --- IDEs & OS Files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
