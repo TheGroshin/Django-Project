@@ -25,6 +25,7 @@
             <td>{{ book.date_published|default:"-" }}</td>
             <td>{% if book.is_read %}Yes{% else %}No{% endif %}</td>
             <td>
+                <a href="{% url 'edit_book' book.pk %}">Edit</a>
                 <form method="post" action="{% url 'delete_book' book.pk%}">
                     {% csrf_token %}
                     <button type="submit">Delete</button>
