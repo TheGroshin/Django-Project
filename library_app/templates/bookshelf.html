@@ -17,17 +17,23 @@
         </tr>
     </thead>
     <tbody>
-        {% for books in book %}
+        {% for book in books %}
         <tr>
             <td>{{ book.title }}</td>
             <td>{{ book.author }}</td>
             <td>{{ book.genre }}</td>
             <td>{{ book.date_published|default:"-" }}</td>
             <td>{% if book.is_read %}Yes{% else %}No{% endif %}</td>
+            <td>
+                <form method="post" action="{% url 'delete_book' book.pk%}">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
         </tr>
         {% empty %}
         <tr>
-            <td colspan="5">No books added yet.</td>
+            <td colspan="6">No books added yet.</td>
         </tr>
         {% endfor %}
     </tbody>
