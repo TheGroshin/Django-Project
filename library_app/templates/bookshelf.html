@@ -6,6 +6,13 @@
     <button type="submit">Add Book</button>
 </form>
 
+<form method="get">
+    <input type="search" name="q", value="{{ query }}" placeholder="Search title, author, or genre">
+    <button type="submit">Search</button>
+    {% if query %}
+        <a href="{% url 'bookshelf' %}">Clear</a>
+    {% endif %}
+</form>
 <table>
     <thead>
         <tr>
@@ -34,7 +41,9 @@
         </tr>
         {% empty %}
         <tr>
-            <td colspan="6">No books added yet.</td>
+            <td colspan="6">
+                {% if query %}No books match "{{ query }}".{% else %}No books yet.{% endif %}
+            </td>
         </tr>
         {% endfor %}
     </tbody>

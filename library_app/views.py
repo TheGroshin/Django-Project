@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
@@ -15,8 +16,16 @@ def bookshelf(request):
     else:
         form = BookForm()
 
+    query = request.GET.get("q", "").strip()
     books = Book.objects.order_by("-id")
-    return render(request, 'bookshelf.html', {'form': form, 'books': books})
+    if query:
+        books = books.filter(
+            Q(title__icontains=query)
+            | Q(author__icontains=query)
+            | Q(genre__icontains=query)
+        )
+
+    return render(request, "bookshelf.html", {"form": form, "books": books, "query": query})
 
 @never_cache
 def edit_book(request, pk):
